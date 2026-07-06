@@ -400,6 +400,11 @@
     border-color:#d97757;
     color:#f0a98a;
   }
+  button.action.submitted{
+    background:linear-gradient(90deg, #4a9d6e 0%, #6fc492 100%);
+    color:#0B1B33;
+    border:none;
+  }
 
   footer{
     text-align:center;
@@ -513,9 +518,10 @@
       <button class="action" id="summaryBtn">Generate Text Summary</button>
       <button class="action" id="resetBtn">Reset Trail</button>
     </div>
+    <p id="submitStatus" style="font-size:16px; font-weight:600; color:var(--muted); margin:16px 0 0; font-family:'IBM Plex Mono', monospace;"></p>
+    <p class="finish-note">Only click once, please — look for submission confirmation above!</p>
     <p class="finish-note">If the Google Forms submission doesn't go through, use "Generate Text Summary" to copy your responses and paste them directly into the form — ask Tatyana for the link.</p>
     <p class="finish-note">Regardless of how you submit, it's 100% anonymous and very much appreciated.</p>
-    <p id="submitStatus" style="font-size:12px; color:var(--muted); margin:14px 0 0; font-family:'IBM Plex Mono', monospace;"></p>
   </div>
 
   <footer>Your responses are only ever visible to you and, once you submit, to the workshop facilitator — never to other participants.</footer>
@@ -763,6 +769,8 @@ const ENTRY_SUMMARY = "entry.2013385364";          // e.g. "entry.987654321"  (s
 
 document.getElementById('submitBtn').addEventListener('click', () => {
   const status = document.getElementById('submitStatus');
+  const btn = document.getElementById('submitBtn');
+  btn.classList.add('submitted');
 
   if (!GOOGLE_FORM_ACTION_URL || !ENTRY_SUMMARY) {
     status.textContent = "Submission isn't connected yet — use Generate Text Summary instead, or ask Claude to help wire up the Google Form.";
@@ -819,6 +827,7 @@ resetBtn.addEventListener('click', () => {
     });
     recommendScore = null;
     document.getElementById('submitStatus').textContent = '';
+    document.getElementById('submitBtn').classList.remove('submitted');
     updateProgress();
     armed = false;
     resetBtn.textContent = 'Reset Trail';
